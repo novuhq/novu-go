@@ -269,3 +269,13 @@ Based on:
 - [go v3.21.0] .
 ### Releases
 - [Go v3.21.0] https://github.com/novuhq/novu-go/releases/tag/v3.21.0 - .
+
+## 2026-12-05 00:13:38
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v3.22.0] .
+### Releases
+- [Go v3.22.0] https://github.com/novuhq/novu-go/releases/tag/v3.22.0 - .

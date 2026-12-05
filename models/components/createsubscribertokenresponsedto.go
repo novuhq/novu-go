@@ -8,7 +8,7 @@ import (
 )
 
 type CreateSubscriberTokenResponseDto struct {
-	// Novu-signed login token for the subscriber. Exchange it in the browser for an Inbox session.
+	// Novu-signed token for the subscriber. Exchange a login token in the browser for an Inbox session; send a topic grant with the subscribe request for its topic.
 	Token string `json:"token"`
 	// When the token expires, in ISO 8601.
 	ExpiresAt time.Time `json:"expiresAt"`
