@@ -20,6 +20,15 @@ const (
 func (e SubscriberAccess) ToPointer() *SubscriberAccess {
 	return &e
 }
+
+// SubscriberAccessValues returns every known SubscriberAccess value in schema order.
+func SubscriberAccessValues() []SubscriberAccess {
+	return []SubscriberAccess{
+		SubscriberAccessOpen,
+		SubscriberAccessRestricted,
+		SubscriberAccessRule,
+	}
+}
 func (e *SubscriberAccess) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -50,6 +59,15 @@ const (
 func (e ReplyPolicy) ToPointer() *ReplyPolicy {
 	return &e
 }
+
+// ReplyPolicyValues returns every known ReplyPolicy value in schema order.
+func ReplyPolicyValues() []ReplyPolicy {
+	return []ReplyPolicy{
+		ReplyPolicyMentionOnly,
+		ReplyPolicyAutoReply,
+		ReplyPolicySmart,
+	}
+}
 func (e *ReplyPolicy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -75,10 +93,12 @@ type AgentBehaviorDto struct {
 	ReactionOnResolved *string `default:"check" json:"reactionOnResolved"`
 	// Controls whether the agent accepts inbound messages from senders not yet linked to a subscriber, across all channels. "open" on managed agents auto-creates a lightweight subscriber so the agent can reply; on custom-code / self-hosted agents, the turn is forwarded to the bridge with a null subscriber. "restricted" rejects unknown senders with a managed denial reply (any runtime). "rule" requires a known subscriber and accessRule must evaluate truthy for every message, edit, delete, click and reaction; unknown senders, an invalid rule and an evaluation error are refused; a missing field evaluates as JSON Logic says. Optional on update (partial PATCH). Persisted agents always have a value — managed create defaults to "open"; self-hosted create defaults to "restricted".
 	SubscriberAccess *SubscriberAccess `json:"subscriberAccess,omitempty"`
-	// JSON Logic rule evaluated over subscriber.* and context.* when subscriberAccess is "rule". Present only when subscriberAccess is "rule". A missing field evaluates as JSON Logic says, so `null` is less than any positive number. "==" and "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most 32 levels deep.
+	// JSON Logic rule evaluated over subscriber.*, context.* and channel.platform when subscriberAccess is "rule". channel.platform is the platform the message arrives on: slack, whatsapp, teams, email, telegram, sendblue, photon_imessage, web_chat. Present only when subscriberAccess is "rule". A missing field evaluates as JSON Logic says, so `null` is less than any positive number. "==" and "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most 32 levels deep.
 	AccessRule map[string]any `json:"accessRule,omitempty"`
 	// How the agent replies in shared rooms. "mention_only" requires an @mention in every shared room. "auto_reply" replies to unmentioned follow-ups in a nested Slack or Teams thread after the agent has joined. "smart" behaves like auto_reply while one person is talking to the agent in a thread, then requires an @mention there once someone else or another agent joins, or the incumbent @mentions another teammate. Create persists "smart". An omitted field on existing agents still means "auto_reply". DMs always reply without a mention. Optional on update (partial PATCH).
 	ReplyPolicy *ReplyPolicy `default:"auto_reply" json:"replyPolicy"`
+	// Message sent the first time someone opens the agent on a channel that reports it (today: the Slack Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the current value. Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to null to turn it off.
+	WelcomeMessage *string `json:"welcomeMessage,omitempty"`
 }
 
 func (a AgentBehaviorDto) MarshalJSON() ([]byte, error) {
@@ -125,4 +145,11 @@ func (a *AgentBehaviorDto) GetReplyPolicy() *ReplyPolicy {
 		return nil
 	}
 	return a.ReplyPolicy
+}
+
+func (a *AgentBehaviorDto) GetWelcomeMessage() *string {
+	if a == nil {
+		return nil
+	}
+	return a.WelcomeMessage
 }
