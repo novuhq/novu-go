@@ -420,6 +420,16 @@ func main() {
 
 * [Track](docs/sdks/activity/README.md#track) - Track provider activity and engagement events
 
+#### [Activity.Requests](docs/sdks/requests/README.md)
+
+* [List](docs/sdks/requests/README.md#list) - List activity requests
+* [Retrieve](docs/sdks/requests/README.md#retrieve) - Retrieve activity request
+
+#### [Activity.WorkflowRuns](docs/sdks/workflowruns/README.md)
+
+* [List](docs/sdks/workflowruns/README.md#list) - List workflow runs
+* [Retrieve](docs/sdks/workflowruns/README.md#retrieve) - Retrieve workflow run
+
 ### [Agents](docs/sdks/agents/README.md)
 
 * [Create](docs/sdks/agents/README.md#create) - Create an agent
@@ -436,6 +446,7 @@ func main() {
 * [List](docs/sdks/novuintegrations/README.md#list) - List agent integrations
 * [Update](docs/sdks/novuintegrations/README.md#update) - Update an agent integration
 * [Delete](docs/sdks/novuintegrations/README.md#delete) - Delete an agent integration
+* [CallPlatformAPI](docs/sdks/novuintegrations/README.md#callplatformapi) - Call the platform's API through an agent integration
 
 ### [ChannelConnections](docs/sdks/channelconnections/README.md)
 
@@ -596,7 +607,7 @@ func main() {
 
 #### [Subscribers.Tokens](docs/sdks/tokens/README.md)
 
-* [Create](docs/sdks/tokens/README.md#create) - Create a subscriber login token
+* [Create](docs/sdks/tokens/README.md#create) - Create a subscriber token
 
 #### [Subscribers.Topics](docs/sdks/novutopics/README.md)
 

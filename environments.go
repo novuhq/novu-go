@@ -377,7 +377,7 @@ func (s *Environments) GetTags(ctx context.Context, environmentID string, idempo
 }
 
 // Diff - Compare resources between environments
-// Compares workflows and other resources between the development and target environments, returning detailed diff information including additions, modifications, and deletions.
+// Compares workflows and other resources between the development and target environments, returning detailed diff information including additions, modifications, and deletions. When authenticating with an API key, use the secret key of the target environment.
 func (s *Environments) Diff(ctx context.Context, targetEnvironmentID string, diffEnvironmentRequestDto components.DiffEnvironmentRequestDto, idempotencyKey *string, opts ...operations.Option) (*operations.EnvironmentsControllerDiffEnvironmentResponse, error) {
 	request := operations.EnvironmentsControllerDiffEnvironmentRequest{
 		TargetEnvironmentID:       targetEnvironmentID,
@@ -727,7 +727,7 @@ func (s *Environments) Diff(ctx context.Context, targetEnvironmentID string, dif
 }
 
 // Publish resources to target environment
-// Publishes all workflows and resources from the development environment to the target environment. Optionally specify specific resources to publish or use dryRun mode to preview changes.
+// Publishes all workflows and resources from the development environment to the target environment. Optionally specify specific resources to publish or use dryRun mode to preview changes. When authenticating with an API key, use the secret key of the target environment: an API key can only publish to its own environment, and only from the Development environment.
 func (s *Environments) Publish(ctx context.Context, targetEnvironmentID string, publishEnvironmentRequestDto components.PublishEnvironmentRequestDto, idempotencyKey *string, opts ...operations.Option) (*operations.EnvironmentsControllerPublishEnvironmentResponse, error) {
 	request := operations.EnvironmentsControllerPublishEnvironmentRequest{
 		TargetEnvironmentID:          targetEnvironmentID,
