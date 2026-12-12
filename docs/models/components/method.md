@@ -1,6 +1,6 @@
 # Method
 
-Optional HTTP method override for this webhook. Defaults to the integration-level method.
+HTTP method sent to the platform.
 
 ## Example Usage
 
@@ -9,14 +9,16 @@ import (
 	"github.com/novuhq/novu-go/v3/models/components"
 )
 
-value := components.MethodPost
+value := components.MethodGet
 ```
 
 
 ## Values
 
-| Name          | Value         |
-| ------------- | ------------- |
-| `MethodPost`  | POST          |
-| `MethodPut`   | PUT           |
-| `MethodPatch` | PATCH         |
+| Name           | Value          |
+| -------------- | -------------- |
+| `MethodGet`    | GET            |
+| `MethodPost`   | POST           |
+| `MethodPut`    | PUT            |
+| `MethodPatch`  | PATCH          |
+| `MethodDelete` | DELETE         |

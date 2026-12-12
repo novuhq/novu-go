@@ -8,6 +8,7 @@
 * [List](#list) - List agent integrations
 * [Update](#update) - Update an agent integration
 * [Delete](#delete) - Delete an agent integration
+* [CallPlatformAPI](#callplatformapi) - Call the platform's API through an agent integration
 
 ## Create
 
@@ -129,7 +130,7 @@ func main() {
 
 ## Update
 
-Update which integration a link points to (by integration **identifier**, not the internal _id).
+Update which integration a link points to (by integration **identifier**, not the internal _id), and which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
 
 ### Example Usage
 
@@ -152,7 +153,11 @@ func main() {
     )
 
     res, err := s.Agents.Integrations.Update(ctx, "<value>", "<id>", components.UpdateAgentIntegrationRequestDto{
-        IntegrationIdentifier: "<value>",
+        PlatformEvents: &components.AgentIntegrationPlatformEventsDto{
+            Forward: []string{
+                "link_shared",
+            },
+        },
     }, nil)
     if err != nil {
         log.Fatal(err)
@@ -244,3 +249,65 @@ func main() {
 | apierrors.ValidationErrorDto      | 422                               | application/json                  |
 | apierrors.ErrorDto                | 500                               | application/json                  |
 | apierrors.APIError                | 4XX, 5XX                          | \*/\*                             |
+
+## CallPlatformAPI
+
+Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the integration. The platform's status and body come back unchanged. Available for agents connected through your own app, behind platform events.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="PlatformApiController_callPlatformApi" method="post" path="/v1/agents/{identifier}/integrations/{integrationIdentifier}/platform-api" -->
+```go
+package main
+
+import(
+	"context"
+	"github.com/novuhq/novu-go/v3"
+	"github.com/novuhq/novu-go/v3/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := v3.New(
+        v3.WithSecurity("YOUR_SECRET_KEY_HERE"),
+    )
+
+    res, err := s.Agents.Integrations.CallPlatformAPI(ctx, "<value>", "<value>", components.PlatformAPIProxyRequestDto{
+        Method: components.MethodPost,
+        Path: "/chat.unfurl",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PlatformAPIProxyResponseDto != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `identifier`                                                                                   | `string`                                                                                       | :heavy_check_mark:                                                                             | Agent identifier.                                                                              |
+| `integrationIdentifier`                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | Integration identifier.                                                                        |
+| `platformAPIProxyRequestDto`                                                                   | [components.PlatformAPIProxyRequestDto](../../models/components/platformapiproxyrequestdto.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `idempotencyKey`                                                                               | `*string`                                                                                      | :heavy_minus_sign:                                                                             | A header for idempotency purposes                                                              |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+
+### Response
+
+**[*operations.PlatformAPIControllerCallPlatformAPIResponse](../../models/operations/platformapicontrollercallplatformapiresponse.md), error**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| apierrors.ErrorDto                     | 414                                    | application/json                       |
+| apierrors.ErrorDto                     | 400, 401, 403, 404, 405, 409, 413, 415 | application/json                       |
+| apierrors.ValidationErrorDto           | 422                                    | application/json                       |
+| apierrors.ErrorDto                     | 500                                    | application/json                       |
+| apierrors.APIError                     | 4XX, 5XX                               | \*/\*                                  |

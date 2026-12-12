@@ -17,7 +17,7 @@ type ActivityNotificationExecutionDetailResponseDto struct {
 	IsTest bool `json:"isTest"`
 	// Provider ID of the execution
 	ProviderID *ProvidersIDEnum `json:"providerId,omitempty"`
-	// Raw data of the execution
+	// Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider credentials.
 	Raw *string `json:"raw,omitempty"`
 	// Source of the execution detail
 	Source ExecutionDetailsSourceEnum `json:"source"`

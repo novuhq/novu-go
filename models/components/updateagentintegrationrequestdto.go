@@ -4,12 +4,21 @@ package components
 
 type UpdateAgentIntegrationRequestDto struct {
 	// The integration identifier this link should point to (not the internal document _id).
-	IntegrationIdentifier string `json:"integrationIdentifier"`
+	IntegrationIdentifier *string `json:"integrationIdentifier,omitempty"`
+	// Platform events Novu does not handle that are forwarded to the agent bridge. Available for agents connected through your own app.
+	PlatformEvents *AgentIntegrationPlatformEventsDto `json:"platformEvents,omitempty"`
 }
 
-func (u *UpdateAgentIntegrationRequestDto) GetIntegrationIdentifier() string {
+func (u *UpdateAgentIntegrationRequestDto) GetIntegrationIdentifier() *string {
 	if u == nil {
-		return ""
+		return nil
 	}
 	return u.IntegrationIdentifier
+}
+
+func (u *UpdateAgentIntegrationRequestDto) GetPlatformEvents() *AgentIntegrationPlatformEventsDto {
+	if u == nil {
+		return nil
+	}
+	return u.PlatformEvents
 }
