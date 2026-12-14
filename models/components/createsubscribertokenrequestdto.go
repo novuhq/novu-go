@@ -119,19 +119,10 @@ type CreateSubscriberTokenRequestDto struct {
 	Subscriber *BaseSubscriberFieldsDto `json:"subscriber,omitempty"`
 	// Extra permissions granted to the session the token is exchanged for. Defaults to none.
 	Scope []SubscriberTokenScopeEnum `json:"scope,omitempty"`
-	// Token lifetime in seconds, from 1 to 3600.
-	ExpiresIn *int64 `default:"3600" json:"expiresIn"`
-}
-
-func (c CreateSubscriberTokenRequestDto) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(c, "", false)
-}
-
-func (c *CreateSubscriberTokenRequestDto) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
-		return err
-	}
-	return nil
+	// Topic key the subscriber may subscribe to. When set, the token is a topic grant instead of a login token: the browser sends it with its subscribe request for this topic, and it lasts at most 60 seconds. Cannot be combined with scope, subscriber, context.
+	Topic *string `json:"topic,omitempty"`
+	// Token lifetime in seconds, from 1 to 3600 for a login token (default 3600), or from 1 to 60 for a topic grant (default 60).
+	ExpiresIn *int64 `json:"expiresIn,omitempty"`
 }
 
 func (c *CreateSubscriberTokenRequestDto) GetContext() map[string]CreateSubscriberTokenRequestDtoContext {
@@ -153,6 +144,13 @@ func (c *CreateSubscriberTokenRequestDto) GetScope() []SubscriberTokenScopeEnum 
 		return nil
 	}
 	return c.Scope
+}
+
+func (c *CreateSubscriberTokenRequestDto) GetTopic() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Topic
 }
 
 func (c *CreateSubscriberTokenRequestDto) GetExpiresIn() *int64 {

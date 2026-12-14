@@ -8,19 +8,28 @@ import (
 	"github.com/novuhq/novu-go/v3/internal/utils"
 )
 
-// Method - Optional HTTP method override for this webhook. Defaults to the integration-level method.
-type Method string
+// ToolWebhookEndpointDtoMethod - Optional HTTP method override for this webhook. Defaults to the integration-level method.
+type ToolWebhookEndpointDtoMethod string
 
 const (
-	MethodPost  Method = "POST"
-	MethodPut   Method = "PUT"
-	MethodPatch Method = "PATCH"
+	ToolWebhookEndpointDtoMethodPost  ToolWebhookEndpointDtoMethod = "POST"
+	ToolWebhookEndpointDtoMethodPut   ToolWebhookEndpointDtoMethod = "PUT"
+	ToolWebhookEndpointDtoMethodPatch ToolWebhookEndpointDtoMethod = "PATCH"
 )
 
-func (e Method) ToPointer() *Method {
+func (e ToolWebhookEndpointDtoMethod) ToPointer() *ToolWebhookEndpointDtoMethod {
 	return &e
 }
-func (e *Method) UnmarshalJSON(data []byte) error {
+
+// ToolWebhookEndpointDtoMethodValues returns every known ToolWebhookEndpointDtoMethod value in schema order.
+func ToolWebhookEndpointDtoMethodValues() []ToolWebhookEndpointDtoMethod {
+	return []ToolWebhookEndpointDtoMethod{
+		ToolWebhookEndpointDtoMethodPost,
+		ToolWebhookEndpointDtoMethodPut,
+		ToolWebhookEndpointDtoMethodPatch,
+	}
+}
+func (e *ToolWebhookEndpointDtoMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -31,10 +40,10 @@ func (e *Method) UnmarshalJSON(data []byte) error {
 	case "PUT":
 		fallthrough
 	case "PATCH":
-		*e = Method(v)
+		*e = ToolWebhookEndpointDtoMethod(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for Method: %v", v)
+		return fmt.Errorf("invalid value for ToolWebhookEndpointDtoMethod: %v", v)
 	}
 }
 
@@ -44,7 +53,7 @@ type ToolWebhookEndpointDto struct {
 	// Optional headers (e.g. auth tokens) sent with every request to this webhook. Header values are encrypted at rest on the channel endpoint (`endpoint` field).
 	Headers map[string]string `json:"headers,omitempty"`
 	// Optional HTTP method override for this webhook. Defaults to the integration-level method.
-	Method *Method `json:"method,omitempty"`
+	Method *ToolWebhookEndpointDtoMethod `json:"method,omitempty"`
 }
 
 func (t ToolWebhookEndpointDto) MarshalJSON() ([]byte, error) {
@@ -72,7 +81,7 @@ func (t *ToolWebhookEndpointDto) GetHeaders() map[string]string {
 	return t.Headers
 }
 
-func (t *ToolWebhookEndpointDto) GetMethod() *Method {
+func (t *ToolWebhookEndpointDto) GetMethod() *ToolWebhookEndpointDtoMethod {
 	if t == nil {
 		return nil
 	}

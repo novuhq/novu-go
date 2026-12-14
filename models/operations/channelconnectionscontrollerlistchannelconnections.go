@@ -19,6 +19,14 @@ const (
 func (e ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirection) ToPointer() *ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirection {
 	return &e
 }
+
+// ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirectionValues returns every known ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirection value in schema order.
+func ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirectionValues() []ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirection {
+	return []ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirection{
+		ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirectionAsc,
+		ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirectionDesc,
+	}
+}
 func (e *ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirection) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -35,7 +43,7 @@ func (e *ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirect
 	}
 }
 
-// ConnectionMode - Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+// ConnectionMode - Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
 type ConnectionMode string
 
 const (
@@ -45,6 +53,14 @@ const (
 
 func (e ConnectionMode) ToPointer() *ConnectionMode {
 	return &e
+}
+
+// ConnectionModeValues returns every known ConnectionMode value in schema order.
+func ConnectionModeValues() []ConnectionMode {
+	return []ConnectionMode{
+		ConnectionModeSubscriber,
+		ConnectionModeShared,
+	}
 }
 func (e *ConnectionMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -76,6 +92,18 @@ const (
 
 func (e Channel) ToPointer() *Channel {
 	return &e
+}
+
+// ChannelValues returns every known Channel value in schema order.
+func ChannelValues() []Channel {
+	return []Channel{
+		ChannelInApp,
+		ChannelEmail,
+		ChannelSms,
+		ChannelChat,
+		ChannelPush,
+		ChannelTool,
+	}
 }
 func (e *Channel) UnmarshalJSON(data []byte) error {
 	var v string
@@ -116,7 +144,7 @@ type ChannelConnectionsControllerListChannelConnectionsRequest struct {
 	IncludeCursor *bool `queryParam:"style=form,explode=true,name=includeCursor"`
 	// The subscriber ID to filter results by
 	SubscriberID *string `queryParam:"style=form,explode=true,name=subscriberId"`
-	// Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+	// Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
 	ConnectionMode *ConnectionMode `queryParam:"style=form,explode=true,name=connectionMode"`
 	// Filter by channel type (email, sms, push, chat, etc.).
 	Channel *Channel `queryParam:"style=form,explode=true,name=channel"`

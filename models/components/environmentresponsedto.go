@@ -18,6 +18,14 @@ const (
 func (e EnvironmentResponseDtoType) ToPointer() *EnvironmentResponseDtoType {
 	return &e
 }
+
+// EnvironmentResponseDtoTypeValues returns every known EnvironmentResponseDtoType value in schema order.
+func EnvironmentResponseDtoTypeValues() []EnvironmentResponseDtoType {
+	return []EnvironmentResponseDtoType{
+		EnvironmentResponseDtoTypeDev,
+		EnvironmentResponseDtoTypeProd,
+	}
+}
 func (e *EnvironmentResponseDtoType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -51,6 +59,8 @@ type EnvironmentResponseDto struct {
 	ParentID *string `json:"_parentId,omitempty"`
 	// URL-friendly slug for the environment
 	Slug *string `json:"slug,omitempty"`
+	// Present while the environment requires signed subscriber tokens
+	SubscriberTokens *SubscriberTokensSettingsDto `json:"subscriberTokens,omitempty"`
 }
 
 func (e *EnvironmentResponseDto) GetID() string {
@@ -107,4 +117,11 @@ func (e *EnvironmentResponseDto) GetSlug() *string {
 		return nil
 	}
 	return e.Slug
+}
+
+func (e *EnvironmentResponseDto) GetSubscriberTokens() *SubscriberTokensSettingsDto {
+	if e == nil {
+		return nil
+	}
+	return e.SubscriberTokens
 }
