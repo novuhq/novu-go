@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9bfe35dd-87f6-4b74-8789-134b7aa9c364
 management:
-  docChecksum: 7d9cf281a2dcaa5b865d6ff716635904
+  docChecksum: fbf9fd7e80bbcca69f535b34340b8ac0
   docVersion: 3.21.0
-  speakeasyVersion: 1.814.3
-  generationVersion: 2.973.1
-  releaseVersion: 3.22.0
-  configChecksum: e471334b84c73cdd33606d6844b626fa
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 3.22.1
+  configChecksum: 1c0cbe5b26e1752a8db2445085f46d7f
   repoURL: https://github.com/novuhq/novu-go.git
   installationURL: https://github.com/novuhq/novu-go
 persistentEdits:
-  generation_id: 4f9302c3-9142-45d4-9b71-a37ca30cbbda
-  pristine_commit_hash: 80734c14c17a7e7fd1a607512c2fe0d2cbad815e
-  pristine_tree_hash: 0923abc10f863722ddd30cc54a461428640dc3d8
+  generation_id: 9a9d5d2f-65a4-4540-b894-234726cf62bf
+  pristine_commit_hash: 1122963b3e251614ac6a646bf57913b02f82fe30
+  pristine_tree_hash: 75145cb2e83a2954545fab7c037c066f2439c19f
 features:
   go:
     additionalDependencies: 0.1.0
@@ -302,8 +302,8 @@ trackedFiles:
     pristine_git_object: 0afe482b5b1a32ee224b61c582d5fe17e788473a
   docs/models/components/authmethod.md:
     id: 7cae628da9eb
-    last_write_checksum: sha1:10991742729a8ee80d5579d0126f7df44d5eba7e
-    pristine_git_object: 184819f03d525c5e5ce910282820160a4e52ad25
+    last_write_checksum: sha1:ad9a6bb093c26eb0160d7185e21000678d03b095
+    pristine_git_object: 0eb94600c302a265cb21883a2d59a4db39b4190b
   docs/models/components/autoconfigureintegrationresponsedto.md:
     id: 788de44d4885
     last_write_checksum: sha1:1c95a7c74221c5ae15be84cbc73e1b686b194267
@@ -826,8 +826,8 @@ trackedFiles:
     pristine_git_object: 4f0834f29fd1b87c59cec2a689d9b3199b3acec6
   docs/models/components/credentialsdto.md:
     id: dc7167e8f49f
-    last_write_checksum: sha1:b6b7b283f1d626188005bad2c5447a4ab2a76bc6
-    pristine_git_object: 1917d96a7a8d10f9bbe3ee1f46f3e16585258750
+    last_write_checksum: sha1:348235a5567915314960ea965a3105df2ba72f3e
+    pristine_git_object: 10354a3316108a521cf8bc2a2d11586a1b88fc4b
   docs/models/components/customcontroldto.md:
     id: 09379d46d551
     last_write_checksum: sha1:47d266e45cc4813f488a7aa3f9e66a64cb29e865
@@ -1670,8 +1670,8 @@ trackedFiles:
     pristine_git_object: c42859f351505259e07a34d7db9eaef82e1604d4
   docs/models/components/integrationresponsedto.md:
     id: 5867f95cf026
-    last_write_checksum: sha1:ddaa0085c9976961dfc40520965cd2e24363dbee
-    pristine_git_object: 38cd738a94e45c270d579093d1c90770549003dd
+    last_write_checksum: sha1:d4aed251d65dd5ad57a6139bbee7fd16af641111
+    pristine_git_object: 559e836c9b3b25d9d67fa1118cc208f834c18673
   docs/models/components/integrationresponsedtochannel.md:
     id: d17fd4de79b1
     last_write_checksum: sha1:8de8ca4bdd69e339f8e9708b93f24468c9ea0f3e
@@ -1680,6 +1680,10 @@ trackedFiles:
     id: d20f0ab1aefa
     last_write_checksum: sha1:dfc0ba58742d42b0894f338ae8ad1b9379b74df1
     pristine_git_object: 2309d6114d50a17ab794b8ba205f762b37ea2a7d
+  docs/models/components/integrationverificationerrordto.md:
+    id: a25539188d9d
+    last_write_checksum: sha1:1c78cc8af7f7cddb68f34d88b35cfcf8d267a635
+    pristine_git_object: b34fb953ba985ccea86be34750fd95d404c93a80
   docs/models/components/issueintegrationmobilelinkrequestdto.md:
     id: ec7f6a3aed3f
     last_write_checksum: sha1:682bdf27721be00b2ea4d7c5572562e48b40593f
@@ -4048,10 +4052,14 @@ trackedFiles:
     id: f24b3ce8a2d3
     last_write_checksum: sha1:a3e4bd28df55dca89b21755cecc685125adadf8f
     pristine_git_object: 41805d38b2a9f53e619d5dac9d167149716e924c
+  docs/models/operations/notificationscontrollerlistnotificationsqueryparamseverity.md:
+    id: 400194aff201
+    last_write_checksum: sha1:0459cdf43b32bc9e77678800d13fd5c7c481174f
+    pristine_git_object: d9fc4c7a4dbb7f67d91079227aed4b681c4eb716
   docs/models/operations/notificationscontrollerlistnotificationsrequest.md:
     id: 4b8f94f6c1e3
-    last_write_checksum: sha1:99c3034c9ed283ad153f73c2f0f09378d10ab239
-    pristine_git_object: c7168e4c9e5fec0147ce51d95fe60b363778621e
+    last_write_checksum: sha1:eb767e4e1f15c577bba45ab16fdeb0f708301cc8
+    pristine_git_object: 891a579afea46d4752e3110e05d6b95ec9871118
   docs/models/operations/notificationscontrollerlistnotificationsresponse.md:
     id: aaa8e151248b
     last_write_checksum: sha1:426c2f81fccb4c03b5fb29451905b1e93f21d26f
@@ -5274,8 +5282,8 @@ trackedFiles:
     pristine_git_object: b7e61d85aa3db9a2031f58f41a9d115845ed2e4c
   models/components/credentialsdto.go:
     id: aa85255598b6
-    last_write_checksum: sha1:517f246bac9494157a1b739781a45989491ec25e
-    pristine_git_object: 8fac1522148d824031b5d1c50439e52661c7c905
+    last_write_checksum: sha1:a4725258b38144ce4f03a990f848ceeb5eb743f2
+    pristine_git_object: 8e3889ace98874f24a0f0832a5783e0efe341493
   models/components/customcontroldto.go:
     id: 6ed0f1a4cbcd
     last_write_checksum: sha1:d1ab66a5c1160f90cc176dffb8f2ce0ffc68d63e
@@ -5742,8 +5750,12 @@ trackedFiles:
     pristine_git_object: 4dbab76235b1109cf1a4618e034aead93b77a61d
   models/components/integrationresponsedto.go:
     id: ace442d8ab2a
-    last_write_checksum: sha1:123b9e635d463810e65dc72c1481bdada8f1a479
-    pristine_git_object: 7323fd601b74596c0bfd34dfc8b86a40290cf15d
+    last_write_checksum: sha1:028eeef196f59476cfa0baab176163b8ef9eaa4a
+    pristine_git_object: 9b034a5ece31c37d79424d48d8c4507d01ad5b86
+  models/components/integrationverificationerrordto.go:
+    id: e9418dd719cf
+    last_write_checksum: sha1:48a42371e32962b854d8089041a0b20363a48e00
+    pristine_git_object: 28b5f6fd1846f5b912767be2740a179e7f268a00
   models/components/issueintegrationmobilelinkrequestdto.go:
     id: ad81f57c3bfb
     last_write_checksum: sha1:226606a3ec68fbbad96bb4d153b5bbf273021706
@@ -6990,8 +7002,8 @@ trackedFiles:
     pristine_git_object: 6fb69dc6c8175fae2ae2db5c649bba0caf7dd56c
   models/operations/notificationscontrollerlistnotifications.go:
     id: 92d9f923673e
-    last_write_checksum: sha1:8f0899737b1bd838f5a43efab5a6eb57a5f05625
-    pristine_git_object: 136f84778303d034385cf6656b8a8578e992f549
+    last_write_checksum: sha1:0e4482bac2fee8daeeb7727b3ea739131b1445b2
+    pristine_git_object: cb463e2ad12ee716f11e759691b45988ccd0c1b9
   models/operations/options.go:
     id: d20dd4db9865
     last_write_checksum: sha1:175351744fa9932ee8c3bfd97dedc204a362397f
@@ -7266,8 +7278,8 @@ trackedFiles:
     pristine_git_object: e8f29d2e57a9d001073b47c6b8debc9dacfe522b
   novu.go:
     id: 097e263895ae
-    last_write_checksum: sha1:c655d794dde7b3a39b270f9b184bdf0724caf879
-    pristine_git_object: 348fa8a77bf35dbca8c4635cfe2d9210ec945d22
+    last_write_checksum: sha1:a0dbc5f1d8340353269da6b8273edfeafd8e4e25
+    pristine_git_object: 60e676a4ea0759e525944935a4fa3cf521a970e2
   novuintegrations.go:
     id: decf45206ccd
     last_write_checksum: sha1:da494ce73e5250c3e2082639c674ce5c6cf115f5
@@ -10199,7 +10211,7 @@ examples:
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Go SDK Changes:\n* `Novu.Activity.Requests.List()`: **Added**\n* `Novu.Activity.Requests.Retrieve()`: **Added**\n* `Novu.Activity.WorkflowRuns.List()`: **Added**\n* `Novu.Activity.WorkflowRuns.Retrieve()`: **Added**\n* `Novu.Agents.Integrations.CallPlatformApi()`: **Added**\n* `Novu.Environments.Create()`:  `response.SubscriberTokens` **Added**\n* `Novu.Environments.List()`:  `response.[].SubscriberTokens` **Added**\n* `Novu.Environments.Update()`:  `response.SubscriberTokens` **Added**\n* `Novu.Subscribers.Tokens.Create()`:  `request.CreateSubscriberTokenRequestDto` **Changed**\n* `Novu.Agents.Create()`:  `response.Behavior.WelcomeMessage` **Added**\n* `Novu.Agents.List()`:  `response.Data[].Behavior.WelcomeMessage` **Added**\n* `Novu.Agents.Retrieve()`:  `response.Behavior.WelcomeMessage` **Added**\n* `Novu.Agents.Update()`: \n  *  `request.UpdateAgentRequestDto.Behavior.WelcomeMessage` **Added**\n  *  `response.Behavior.WelcomeMessage` **Added**\n* `Novu.Agents.UpdateBridge()`:  `response.Behavior.WelcomeMessage` **Added**\n* `Novu.Agents.Integrations.Create()`:  `response.PlatformEvents` **Added**\n* `Novu.Agents.Integrations.List()`:  `response.Data[].PlatformEvents` **Added**\n* `Novu.Agents.Integrations.Update()`: \n  *  `request.UpdateAgentIntegrationRequestDto` **Changed**\n  *  `response.PlatformEvents` **Added**\n* `Novu.Integrations.IntegrationsControllerAutoConfigureIntegration()`:  `response.WebhookUrl` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `Novu.Integrations.List()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.Create()`: \n  *  `request.CreateIntegrationRequestDto.Credentials.AuthMethod.Enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.Update()`: \n  *  `request.UpdateIntegrationRequestDto.Credentials.AuthMethod.Enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.Delete()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.SetAsPrimary()`:  `response` **Changed** (Breaking ⚠️)\n* `Novu.Integrations.ListActive()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `Novu.Notifications.List()`: \n  *  `request.Request.Severity` **Changed** (Breaking ⚠️)\n"
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

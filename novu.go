@@ -2,7 +2,7 @@
 
 package v3
 
-// Generated from OpenAPI doc version 3.21.0 and generator version 2.973.1
+// Generated from OpenAPI doc version 3.21.0 and generator version 2.973.8
 
 import (
 	"bytes"
@@ -179,11 +179,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Novu {
 	sdk := &Novu{
-		SDKVersion: "3.22.0",
+		SDKVersion: "3.22.1",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 3.22.0 2.973.1 3.21.0 github.com/novuhq/novu-go/v3",
-			SDKVersion:        "3.22.0",
-			GenVersion:        "2.973.1",
+			UserAgent:         "speakeasy-sdk/go 3.22.1 2.973.8 3.21.0 github.com/novuhq/novu-go/v3",
+			SDKVersion:        "3.22.1",
+			GenVersion:        "2.973.8",
 			OpenAPIDocVersion: "3.21.0",
 			ServerList:        ServerList,
 		},

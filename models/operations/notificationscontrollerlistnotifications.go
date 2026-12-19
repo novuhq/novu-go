@@ -3,9 +3,53 @@
 package operations
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/novuhq/novu-go/v3/internal/utils"
 	"github.com/novuhq/novu-go/v3/models/components"
 )
+
+type NotificationsControllerListNotificationsQueryParamSeverity string
+
+const (
+	NotificationsControllerListNotificationsQueryParamSeverityHigh   NotificationsControllerListNotificationsQueryParamSeverity = "high"
+	NotificationsControllerListNotificationsQueryParamSeverityMedium NotificationsControllerListNotificationsQueryParamSeverity = "medium"
+	NotificationsControllerListNotificationsQueryParamSeverityLow    NotificationsControllerListNotificationsQueryParamSeverity = "low"
+	NotificationsControllerListNotificationsQueryParamSeverityNone   NotificationsControllerListNotificationsQueryParamSeverity = "none"
+)
+
+func (e NotificationsControllerListNotificationsQueryParamSeverity) ToPointer() *NotificationsControllerListNotificationsQueryParamSeverity {
+	return &e
+}
+
+// NotificationsControllerListNotificationsQueryParamSeverityValues returns every known NotificationsControllerListNotificationsQueryParamSeverity value in schema order.
+func NotificationsControllerListNotificationsQueryParamSeverityValues() []NotificationsControllerListNotificationsQueryParamSeverity {
+	return []NotificationsControllerListNotificationsQueryParamSeverity{
+		NotificationsControllerListNotificationsQueryParamSeverityHigh,
+		NotificationsControllerListNotificationsQueryParamSeverityMedium,
+		NotificationsControllerListNotificationsQueryParamSeverityLow,
+		NotificationsControllerListNotificationsQueryParamSeverityNone,
+	}
+}
+func (e *NotificationsControllerListNotificationsQueryParamSeverity) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "high":
+		fallthrough
+	case "medium":
+		fallthrough
+	case "low":
+		fallthrough
+	case "none":
+		*e = NotificationsControllerListNotificationsQueryParamSeverity(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for NotificationsControllerListNotificationsQueryParamSeverity: %v", v)
+	}
+}
 
 type NotificationsControllerListNotificationsRequest struct {
 	// Array of channel types
@@ -21,7 +65,7 @@ type NotificationsControllerListNotificationsRequest struct {
 	// Array of subscriber IDs or a single subscriber ID
 	SubscriberIds []string `queryParam:"style=form,explode=true,name=subscriberIds"`
 	// Array of severity levels or a single severity level
-	Severity []string `queryParam:"style=form,explode=true,name=severity"`
+	Severity []NotificationsControllerListNotificationsQueryParamSeverity `queryParam:"style=form,explode=true,name=severity"`
 	// Page number for pagination
 	Page *float64 `default:"0" queryParam:"style=form,explode=true,name=page"`
 	// Limit for pagination
@@ -88,7 +132,7 @@ func (n *NotificationsControllerListNotificationsRequest) GetSubscriberIds() []s
 	return n.SubscriberIds
 }
 
-func (n *NotificationsControllerListNotificationsRequest) GetSeverity() []string {
+func (n *NotificationsControllerListNotificationsRequest) GetSeverity() []NotificationsControllerListNotificationsQueryParamSeverity {
 	if n == nil {
 		return nil
 	}
