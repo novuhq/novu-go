@@ -3,9 +3,53 @@
 package operations
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/novuhq/novu-go/v3/internal/utils"
 	"github.com/novuhq/novu-go/v3/models/components"
 )
+
+type QueryParamSeverity string
+
+const (
+	QueryParamSeverityHigh   QueryParamSeverity = "high"
+	QueryParamSeverityMedium QueryParamSeverity = "medium"
+	QueryParamSeverityLow    QueryParamSeverity = "low"
+	QueryParamSeverityNone   QueryParamSeverity = "none"
+)
+
+func (e QueryParamSeverity) ToPointer() *QueryParamSeverity {
+	return &e
+}
+
+// QueryParamSeverityValues returns every known QueryParamSeverity value in schema order.
+func QueryParamSeverityValues() []QueryParamSeverity {
+	return []QueryParamSeverity{
+		QueryParamSeverityHigh,
+		QueryParamSeverityMedium,
+		QueryParamSeverityLow,
+		QueryParamSeverityNone,
+	}
+}
+func (e *QueryParamSeverity) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "high":
+		fallthrough
+	case "medium":
+		fallthrough
+	case "low":
+		fallthrough
+	case "none":
+		*e = QueryParamSeverity(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for QueryParamSeverity: %v", v)
+	}
+}
 
 type NotificationsControllerListNotificationsRequest struct {
 	// Array of channel types
@@ -21,7 +65,7 @@ type NotificationsControllerListNotificationsRequest struct {
 	// Array of subscriber IDs or a single subscriber ID
 	SubscriberIds []string `queryParam:"style=form,explode=true,name=subscriberIds"`
 	// Array of severity levels or a single severity level
-	Severity []string `queryParam:"style=form,explode=true,name=severity"`
+	Severity []QueryParamSeverity `queryParam:"style=form,explode=true,name=severity"`
 	// Page number for pagination
 	Page *float64 `default:"0" queryParam:"style=form,explode=true,name=page"`
 	// Limit for pagination
@@ -88,7 +132,7 @@ func (n *NotificationsControllerListNotificationsRequest) GetSubscriberIds() []s
 	return n.SubscriberIds
 }
 
-func (n *NotificationsControllerListNotificationsRequest) GetSeverity() []string {
+func (n *NotificationsControllerListNotificationsRequest) GetSeverity() []QueryParamSeverity {
 	if n == nil {
 		return nil
 	}

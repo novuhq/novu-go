@@ -79,6 +79,8 @@ type SubscriptionResponseDto struct {
 	CreatedAt string `json:"createdAt"`
 	// The last update date of the subscription
 	UpdatedAt string `json:"updatedAt"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (s *SubscriptionResponseDto) GetID() string {
@@ -142,4 +144,11 @@ func (s *SubscriptionResponseDto) GetUpdatedAt() string {
 		return ""
 	}
 	return s.UpdatedAt
+}
+
+func (s *SubscriptionResponseDto) GetRedaction() *RedactionNoteDto {
+	if s == nil {
+		return nil
+	}
+	return s.Redaction
 }

@@ -47,6 +47,8 @@ type ActivityNotificationResponseDto struct {
 	Critical *bool `json:"critical,omitempty"`
 	// Context (single or multi) in which the notification was sent
 	ContextKeys []string `json:"contextKeys,omitempty"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (a *ActivityNotificationResponseDto) GetID() *string {
@@ -201,4 +203,11 @@ func (a *ActivityNotificationResponseDto) GetContextKeys() []string {
 		return nil
 	}
 	return a.ContextKeys
+}
+
+func (a *ActivityNotificationResponseDto) GetRedaction() *RedactionNoteDto {
+	if a == nil {
+		return nil
+	}
+	return a.Redaction
 }

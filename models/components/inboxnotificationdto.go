@@ -50,6 +50,8 @@ type InboxNotificationDto struct {
 	Workflow *NotificationWorkflowDto `json:"workflow,omitempty"`
 	// Override the severity of the workflow
 	Severity SeverityLevelEnum `json:"severity"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (i *InboxNotificationDto) GetID() string {
@@ -218,4 +220,11 @@ func (i *InboxNotificationDto) GetSeverity() SeverityLevelEnum {
 		return SeverityLevelEnum("")
 	}
 	return i.Severity
+}
+
+func (i *InboxNotificationDto) GetRedaction() *RedactionNoteDto {
+	if i == nil {
+		return nil
+	}
+	return i.Redaction
 }

@@ -87,6 +87,8 @@ type RequestLogResponseDto struct {
 	DurationMs float64 `json:"durationMs"`
 	// Origin of the request: 'http' for API requests or 'inbound_email' for inbound mail
 	Source Source `json:"source"`
+	// Present when values were hidden or filtered. A filtered path starts at the field holding the value: `requestBody.payload.otp` and `responseBody.errors.otp.messages.0` inside the JSON bodies, `url.params.inviteToken` for a route parameter and `url.query.token` for a query parameter of `url`, by its decoded name. A body cut at 50 KB is no longer JSON, so its values are not listed.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (r *RequestLogResponseDto) GetID() string {
@@ -227,4 +229,11 @@ func (r *RequestLogResponseDto) GetSource() Source {
 		return Source("")
 	}
 	return r.Source
+}
+
+func (r *RequestLogResponseDto) GetRedaction() *RedactionNoteDto {
+	if r == nil {
+		return nil
+	}
+	return r.Redaction
 }

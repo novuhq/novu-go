@@ -17,6 +17,8 @@ type TopicSubscriptionResponseDto struct {
 	ContextKeys []string `json:"contextKeys,omitempty"`
 	// The preferences for workflows in this subscription
 	Preferences []SubscriptionPreferenceDto `json:"preferences,omitempty"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (t *TopicSubscriptionResponseDto) GetID() string {
@@ -66,4 +68,11 @@ func (t *TopicSubscriptionResponseDto) GetPreferences() []SubscriptionPreference
 		return nil
 	}
 	return t.Preferences
+}
+
+func (t *TopicSubscriptionResponseDto) GetRedaction() *RedactionNoteDto {
+	if t == nil {
+		return nil
+	}
+	return t.Redaction
 }

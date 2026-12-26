@@ -37,6 +37,8 @@ type ActivityNotificationStepResponseDto struct {
 	TemplateID string `json:"_templateId"`
 	// The name of the step
 	Name *string `json:"name,omitempty"`
+	// The step identifier within its workflow, e.g. email-step
+	StepID *string `json:"stepId,omitempty"`
 	// The unique identifier for the parent step
 	ParentID *string `json:"_parentId,omitempty"`
 }
@@ -116,6 +118,13 @@ func (a *ActivityNotificationStepResponseDto) GetName() *string {
 		return nil
 	}
 	return a.Name
+}
+
+func (a *ActivityNotificationStepResponseDto) GetStepID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.StepID
 }
 
 func (a *ActivityNotificationStepResponseDto) GetParentID() *string {
