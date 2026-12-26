@@ -149,6 +149,8 @@ type MessageResponseDto struct {
 	Overrides map[string]any `json:"overrides,omitempty"`
 	// Context (single or multi) in which the message was sent
 	ContextKeys []string `json:"contextKeys,omitempty"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (m *MessageResponseDto) GetID() *string {
@@ -394,4 +396,11 @@ func (m *MessageResponseDto) GetContextKeys() []string {
 		return nil
 	}
 	return m.ContextKeys
+}
+
+func (m *MessageResponseDto) GetRedaction() *RedactionNoteDto {
+	if m == nil {
+		return nil
+	}
+	return m.Redaction
 }

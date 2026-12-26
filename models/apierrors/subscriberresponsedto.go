@@ -50,6 +50,8 @@ type SubscriberResponseDto struct {
 	CreatedAt string `json:"createdAt"`
 	// The timestamp indicating when the subscriber was last updated, in ISO 8601 format.
 	UpdatedAt string `json:"updatedAt"`
+	// Present when values were hidden or filtered.
+	Redaction *components.RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 var _ error = &SubscriberResponseDto{}

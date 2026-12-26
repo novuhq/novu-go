@@ -916,6 +916,8 @@ type GetChannelEndpointResponseDto struct {
 	CreatedAt string `json:"createdAt"`
 	// The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format.
 	UpdatedAt string `json:"updatedAt"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (g *GetChannelEndpointResponseDto) GetIdentifier() string {
@@ -993,4 +995,11 @@ func (g *GetChannelEndpointResponseDto) GetUpdatedAt() string {
 		return ""
 	}
 	return g.UpdatedAt
+}
+
+func (g *GetChannelEndpointResponseDto) GetRedaction() *RedactionNoteDto {
+	if g == nil {
+		return nil
+	}
+	return g.Redaction
 }

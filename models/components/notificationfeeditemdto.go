@@ -106,6 +106,8 @@ type NotificationFeedItemDto struct {
 	Overrides map[string]any `json:"overrides,omitempty"`
 	// Tags associated with the workflow that triggered the notification.
 	Tags []string `json:"tags,omitempty"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (n NotificationFeedItemDto) MarshalJSON() ([]byte, error) {
@@ -320,4 +322,11 @@ func (n *NotificationFeedItemDto) GetTags() []string {
 		return nil
 	}
 	return n.Tags
+}
+
+func (n *NotificationFeedItemDto) GetRedaction() *RedactionNoteDto {
+	if n == nil {
+		return nil
+	}
+	return n.Redaction
 }
