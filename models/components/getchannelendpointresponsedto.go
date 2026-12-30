@@ -577,7 +577,7 @@ const (
 	EndpointTypeToolWebhookEndpointDto              EndpointType = "ToolWebhookEndpointDto"
 )
 
-// Endpoint data specific to the channel type
+// Endpoint data specific to the channel type. Secret fields (a PagerDuty routing key, an Opsgenie API key, a Grafana OnCall url and auth token, a tool webhook url and header values) are returned in full to a secret key. Dashboard members who can manage integrations get them masked to their first and last characters; other members, OAuth apps and keyless environments get a run of "•" alone. Send a masked value back on update to keep the stored secret; with a new url, send header values and the auth token again in full.
 type Endpoint struct {
 	SlackChannelEndpointDto             *SlackChannelEndpointDto             `queryParam:"inline" union:"member"`
 	SlackUserEndpointDto                *SlackUserEndpointDto                `queryParam:"inline" union:"member"`
@@ -910,12 +910,14 @@ type GetChannelEndpointResponseDto struct {
 	ContextKeys []string `json:"contextKeys"`
 	// Type of channel endpoint
 	Type GetChannelEndpointResponseDtoType `json:"type"`
-	// Endpoint data specific to the channel type
+	// Endpoint data specific to the channel type. Secret fields (a PagerDuty routing key, an Opsgenie API key, a Grafana OnCall url and auth token, a tool webhook url and header values) are returned in full to a secret key. Dashboard members who can manage integrations get them masked to their first and last characters; other members, OAuth apps and keyless environments get a run of "•" alone. Send a masked value back on update to keep the stored secret; with a new url, send header values and the auth token again in full.
 	Endpoint Endpoint `json:"endpoint"`
 	// The timestamp indicating when the channel endpoint was created, in ISO 8601 format.
 	CreatedAt string `json:"createdAt"`
 	// The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format.
 	UpdatedAt string `json:"updatedAt"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (g *GetChannelEndpointResponseDto) GetIdentifier() string {
@@ -993,4 +995,11 @@ func (g *GetChannelEndpointResponseDto) GetUpdatedAt() string {
 		return ""
 	}
 	return g.UpdatedAt
+}
+
+func (g *GetChannelEndpointResponseDto) GetRedaction() *RedactionNoteDto {
+	if g == nil {
+		return nil
+	}
+	return g.Redaction
 }

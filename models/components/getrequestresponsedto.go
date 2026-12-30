@@ -7,6 +7,8 @@ type GetRequestResponseDto struct {
 	Request RequestLogResponseDto `json:"request"`
 	// Associated traces
 	Traces []TraceResponseDto `json:"traces"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (g *GetRequestResponseDto) GetRequest() RequestLogResponseDto {
@@ -21,4 +23,11 @@ func (g *GetRequestResponseDto) GetTraces() []TraceResponseDto {
 		return []TraceResponseDto{}
 	}
 	return g.Traces
+}
+
+func (g *GetRequestResponseDto) GetRedaction() *RedactionNoteDto {
+	if g == nil {
+		return nil
+	}
+	return g.Redaction
 }

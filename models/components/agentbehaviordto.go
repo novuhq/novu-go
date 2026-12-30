@@ -97,7 +97,7 @@ type AgentBehaviorDto struct {
 	AccessRule map[string]any `json:"accessRule,omitempty"`
 	// How the agent replies in shared rooms. "mention_only" requires an @mention in every shared room. "auto_reply" replies to unmentioned follow-ups in a nested Slack or Teams thread after the agent has joined. "smart" behaves like auto_reply while one person is talking to the agent in a thread, then requires an @mention there once someone else or another agent joins, or the incumbent @mentions another teammate. Create persists "smart". An omitted field on existing agents still means "auto_reply". DMs always reply without a mention. Optional on update (partial PATCH).
 	ReplyPolicy *ReplyPolicy `default:"auto_reply" json:"replyPolicy"`
-	// Message sent the first time someone opens the agent on a channel that reports it (today: the Slack Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the current value. Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to null to turn it off.
+	// Message sent the first time someone opens the agent on a channel that reports it (today: the Slack Messages tab). Sent as Slack mrkdwn. Omit to keep the current value. Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to null to turn it off.
 	WelcomeMessage *string `json:"welcomeMessage,omitempty"`
 }
 

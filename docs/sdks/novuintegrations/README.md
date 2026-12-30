@@ -9,6 +9,7 @@
 * [Update](#update) - Update an agent integration
 * [Delete](#delete) - Delete an agent integration
 * [CallPlatformAPI](#callplatformapi) - Call the platform's API through an agent integration
+* [SubscribeToThread](#subscribetothread) - Make the agent follow a thread
 
 ## Create
 
@@ -301,6 +302,68 @@ func main() {
 ### Response
 
 **[*operations.PlatformAPIControllerCallPlatformAPIResponse](../../models/operations/platformapicontrollercallplatformapiresponse.md), error**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| apierrors.ErrorDto                     | 414                                    | application/json                       |
+| apierrors.ErrorDto                     | 400, 401, 403, 404, 405, 409, 413, 415 | application/json                       |
+| apierrors.ValidationErrorDto           | 422                                    | application/json                       |
+| apierrors.ErrorDto                     | 500                                    | application/json                       |
+| apierrors.APIError                     | 4XX, 5XX                               | \*/\*                                  |
+
+## SubscribeToThread
+
+Starts a conversation from a channel message that did not mention the agent. The message goes to `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing to the same message again does nothing. Slack only, for agents connected through your own app, behind platform events.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="ThreadSubscriptionsController_subscribeToThread" method="post" path="/v1/agents/{identifier}/integrations/{integrationIdentifier}/thread-subscriptions" -->
+```go
+package main
+
+import(
+	"context"
+	"github.com/novuhq/novu-go/v3"
+	"github.com/novuhq/novu-go/v3/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := v3.New(
+        v3.WithSecurity("YOUR_SECRET_KEY_HERE"),
+    )
+
+    res, err := s.Agents.Integrations.SubscribeToThread(ctx, "<value>", "<value>", components.SubscribeToThreadRequestDto{
+        ChannelID: "C0123456789",
+        MessageID: "1735290000.000100",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.SubscribeToThreadResponseDto != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `identifier`                                                                                     | `string`                                                                                         | :heavy_check_mark:                                                                               | Agent identifier.                                                                                |
+| `integrationIdentifier`                                                                          | `string`                                                                                         | :heavy_check_mark:                                                                               | Integration identifier.                                                                          |
+| `subscribeToThreadRequestDto`                                                                    | [components.SubscribeToThreadRequestDto](../../models/components/subscribetothreadrequestdto.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `idempotencyKey`                                                                                 | `*string`                                                                                        | :heavy_minus_sign:                                                                               | A header for idempotency purposes                                                                |
+| `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.ThreadSubscriptionsControllerSubscribeToThreadResponse](../../models/operations/threadsubscriptionscontrollersubscribetothreadresponse.md), error**
 
 ### Errors
 

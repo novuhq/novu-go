@@ -130,6 +130,8 @@ type IntegrationResponseDto struct {
 	Conditions []StepFilterDto `json:"conditions,omitempty"`
 	// JSONLogic used at send time to select this integration. Takes precedence over `conditions`.
 	Rules map[string]any `json:"rules,omitempty"`
+	// Set when the last connection test of the saved credentials was rejected by the provider. Removed once a later test passes or the credentials change.
+	VerificationError *IntegrationVerificationErrorDto `json:"verificationError,omitempty"`
 }
 
 func (i *IntegrationResponseDto) GetID() *string {
@@ -249,4 +251,11 @@ func (i *IntegrationResponseDto) GetRules() map[string]any {
 		return nil
 	}
 	return i.Rules
+}
+
+func (i *IntegrationResponseDto) GetVerificationError() *IntegrationVerificationErrorDto {
+	if i == nil {
+		return nil
+	}
+	return i.VerificationError
 }
