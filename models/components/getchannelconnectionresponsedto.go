@@ -487,11 +487,14 @@ type GetChannelConnectionResponseDto struct {
 	// The context of the channel connection
 	ContextKeys []string     `json:"contextKeys"`
 	Workspace   WorkspaceDto `json:"workspace"`
-	Auth        AuthDto      `json:"auth"`
+	// The connection auth. `accessToken` is returned in full to a secret key. Dashboard members who can manage integrations get it masked to its first and last characters; other members, OAuth apps and keyless environments get a run of "•" alone, and so does every caller for a connection to Novu’s demo Slack app. Send a masked value back on update to keep the stored auth.
+	Auth AuthDto `json:"auth"`
 	// The timestamp indicating when the channel endpoint was created, in ISO 8601 format.
 	CreatedAt string `json:"createdAt"`
 	// The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format.
 	UpdatedAt string `json:"updatedAt"`
+	// Present when values were hidden or filtered.
+	Redaction *RedactionNoteDto `json:"redaction,omitempty"`
 }
 
 func (g *GetChannelConnectionResponseDto) GetIdentifier() string {
@@ -562,4 +565,11 @@ func (g *GetChannelConnectionResponseDto) GetUpdatedAt() string {
 		return ""
 	}
 	return g.UpdatedAt
+}
+
+func (g *GetChannelConnectionResponseDto) GetRedaction() *RedactionNoteDto {
+	if g == nil {
+		return nil
+	}
+	return g.Redaction
 }

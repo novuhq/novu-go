@@ -53,25 +53,25 @@ func (e *DomainDiagnosticIssueDtoCode) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type DomainDiagnosticIssueDtoSeverity string
+type Severity string
 
 const (
-	DomainDiagnosticIssueDtoSeverityWarn  DomainDiagnosticIssueDtoSeverity = "warn"
-	DomainDiagnosticIssueDtoSeverityError DomainDiagnosticIssueDtoSeverity = "error"
+	SeverityWarn  Severity = "warn"
+	SeverityError Severity = "error"
 )
 
-func (e DomainDiagnosticIssueDtoSeverity) ToPointer() *DomainDiagnosticIssueDtoSeverity {
+func (e Severity) ToPointer() *Severity {
 	return &e
 }
 
-// DomainDiagnosticIssueDtoSeverityValues returns every known DomainDiagnosticIssueDtoSeverity value in schema order.
-func DomainDiagnosticIssueDtoSeverityValues() []DomainDiagnosticIssueDtoSeverity {
-	return []DomainDiagnosticIssueDtoSeverity{
-		DomainDiagnosticIssueDtoSeverityWarn,
-		DomainDiagnosticIssueDtoSeverityError,
+// SeverityValues returns every known Severity value in schema order.
+func SeverityValues() []Severity {
+	return []Severity{
+		SeverityWarn,
+		SeverityError,
 	}
 }
-func (e *DomainDiagnosticIssueDtoSeverity) UnmarshalJSON(data []byte) error {
+func (e *Severity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -80,17 +80,17 @@ func (e *DomainDiagnosticIssueDtoSeverity) UnmarshalJSON(data []byte) error {
 	case "warn":
 		fallthrough
 	case "error":
-		*e = DomainDiagnosticIssueDtoSeverity(v)
+		*e = Severity(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for DomainDiagnosticIssueDtoSeverity: %v", v)
+		return fmt.Errorf("invalid value for Severity: %v", v)
 	}
 }
 
 type DomainDiagnosticIssueDto struct {
-	Code     DomainDiagnosticIssueDtoCode     `json:"code"`
-	Severity DomainDiagnosticIssueDtoSeverity `json:"severity"`
-	Message  string                           `json:"message"`
+	Code     DomainDiagnosticIssueDtoCode `json:"code"`
+	Severity Severity                     `json:"severity"`
+	Message  string                       `json:"message"`
 	// Plain-language remediation guidance
 	Fix string `json:"fix"`
 }
@@ -102,9 +102,9 @@ func (d *DomainDiagnosticIssueDto) GetCode() DomainDiagnosticIssueDtoCode {
 	return d.Code
 }
 
-func (d *DomainDiagnosticIssueDto) GetSeverity() DomainDiagnosticIssueDtoSeverity {
+func (d *DomainDiagnosticIssueDto) GetSeverity() Severity {
 	if d == nil {
-		return DomainDiagnosticIssueDtoSeverity("")
+		return Severity("")
 	}
 	return d.Severity
 }

@@ -17,8 +17,7 @@ import (
 )
 
 type Activity struct {
-	Requests     *Requests
-	WorkflowRuns *WorkflowRuns
+	Requests *Requests
 
 	rootSDK          *Novu
 	sdkConfiguration config.SDKConfiguration
@@ -31,7 +30,6 @@ func newActivity(rootSDK *Novu, sdkConfig config.SDKConfiguration, hooks *hooks.
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
 		Requests:         newRequests(rootSDK, sdkConfig, hooks),
-		WorkflowRuns:     newWorkflowRuns(rootSDK, sdkConfig, hooks),
 	}
 }
 

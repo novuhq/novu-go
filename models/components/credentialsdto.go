@@ -46,11 +46,12 @@ func (e *HmacSecretKeyEncoding) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// AuthMethod - Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used.
+// AuthMethod - Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP endpoint. When omitted, `apiKey` and `secretKey` (IAM access key) are used.
 type AuthMethod string
 
 const (
 	AuthMethodAPIKey AuthMethod = "apiKey"
+	AuthMethodSMTP   AuthMethod = "smtp"
 )
 
 func (e AuthMethod) ToPointer() *AuthMethod {
@@ -61,6 +62,7 @@ func (e AuthMethod) ToPointer() *AuthMethod {
 func AuthMethodValues() []AuthMethod {
 	return []AuthMethod{
 		AuthMethodAPIKey,
+		AuthMethodSMTP,
 	}
 }
 func (e *AuthMethod) UnmarshalJSON(data []byte) error {
@@ -70,6 +72,8 @@ func (e *AuthMethod) UnmarshalJSON(data []byte) error {
 	}
 	switch v {
 	case "apiKey":
+		fallthrough
+	case "smtp":
 		*e = AuthMethod(v)
 		return nil
 	default:
@@ -86,7 +90,7 @@ type CredentialsDto struct {
 	SecretKey *string `json:"secretKey,omitempty"`
 	// Email webhook: how `secretKey` is interpreted when signing webhook calls. `text` signs with the raw UTF-8 bytes; `base64`/`hex` decode it to binary first (e.g. for AWS KMS).
 	HmacSecretKeyEncoding *HmacSecretKeyEncoding `json:"hmacSecretKeyEncoding,omitempty"`
-	// Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used.
+	// Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP endpoint. When omitted, `apiKey` and `secretKey` (IAM access key) are used.
 	AuthMethod                *AuthMethod `json:"authMethod,omitempty"`
 	Domain                    *string     `json:"domain,omitempty"`
 	Password                  *string     `json:"password,omitempty"`

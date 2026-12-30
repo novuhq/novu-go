@@ -8,35 +8,35 @@ import (
 	"github.com/novuhq/novu-go/v3/internal/utils"
 )
 
-type TimedConfigWeekDays string
+type WeekDays string
 
 const (
-	TimedConfigWeekDaysMonday    TimedConfigWeekDays = "monday"
-	TimedConfigWeekDaysTuesday   TimedConfigWeekDays = "tuesday"
-	TimedConfigWeekDaysWednesday TimedConfigWeekDays = "wednesday"
-	TimedConfigWeekDaysThursday  TimedConfigWeekDays = "thursday"
-	TimedConfigWeekDaysFriday    TimedConfigWeekDays = "friday"
-	TimedConfigWeekDaysSaturday  TimedConfigWeekDays = "saturday"
-	TimedConfigWeekDaysSunday    TimedConfigWeekDays = "sunday"
+	WeekDaysMonday    WeekDays = "monday"
+	WeekDaysTuesday   WeekDays = "tuesday"
+	WeekDaysWednesday WeekDays = "wednesday"
+	WeekDaysThursday  WeekDays = "thursday"
+	WeekDaysFriday    WeekDays = "friday"
+	WeekDaysSaturday  WeekDays = "saturday"
+	WeekDaysSunday    WeekDays = "sunday"
 )
 
-func (e TimedConfigWeekDays) ToPointer() *TimedConfigWeekDays {
+func (e WeekDays) ToPointer() *WeekDays {
 	return &e
 }
 
-// TimedConfigWeekDaysValues returns every known TimedConfigWeekDays value in schema order.
-func TimedConfigWeekDaysValues() []TimedConfigWeekDays {
-	return []TimedConfigWeekDays{
-		TimedConfigWeekDaysMonday,
-		TimedConfigWeekDaysTuesday,
-		TimedConfigWeekDaysWednesday,
-		TimedConfigWeekDaysThursday,
-		TimedConfigWeekDaysFriday,
-		TimedConfigWeekDaysSaturday,
-		TimedConfigWeekDaysSunday,
+// WeekDaysValues returns every known WeekDays value in schema order.
+func WeekDaysValues() []WeekDays {
+	return []WeekDays{
+		WeekDaysMonday,
+		WeekDaysTuesday,
+		WeekDaysWednesday,
+		WeekDaysThursday,
+		WeekDaysFriday,
+		WeekDaysSaturday,
+		WeekDaysSunday,
 	}
 }
-func (e *TimedConfigWeekDays) UnmarshalJSON(data []byte) error {
+func (e *WeekDays) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -55,10 +55,10 @@ func (e *TimedConfigWeekDays) UnmarshalJSON(data []byte) error {
 	case "saturday":
 		fallthrough
 	case "sunday":
-		*e = TimedConfigWeekDays(v)
+		*e = WeekDays(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for TimedConfigWeekDays: %v", v)
+		return fmt.Errorf("invalid value for WeekDays: %v", v)
 	}
 }
 
@@ -213,12 +213,12 @@ func (e *MonthlyType) UnmarshalJSON(data []byte) error {
 }
 
 type TimedConfig struct {
-	AtTime       *string               `json:"atTime,omitempty"`
-	WeekDays     []TimedConfigWeekDays `json:"weekDays,omitempty"`
-	MonthDays    []string              `json:"monthDays,omitempty"`
-	Ordinal      *Ordinal              `json:"ordinal,omitempty"`
-	OrdinalValue *OrdinalValue         `json:"ordinalValue,omitempty"`
-	MonthlyType  *MonthlyType          `json:"monthlyType,omitempty"`
+	AtTime       *string       `json:"atTime,omitempty"`
+	WeekDays     []WeekDays    `json:"weekDays,omitempty"`
+	MonthDays    []string      `json:"monthDays,omitempty"`
+	Ordinal      *Ordinal      `json:"ordinal,omitempty"`
+	OrdinalValue *OrdinalValue `json:"ordinalValue,omitempty"`
+	MonthlyType  *MonthlyType  `json:"monthlyType,omitempty"`
 }
 
 func (t TimedConfig) MarshalJSON() ([]byte, error) {
@@ -239,7 +239,7 @@ func (t *TimedConfig) GetAtTime() *string {
 	return t.AtTime
 }
 
-func (t *TimedConfig) GetWeekDays() []TimedConfigWeekDays {
+func (t *TimedConfig) GetWeekDays() []WeekDays {
 	if t == nil {
 		return nil
 	}
